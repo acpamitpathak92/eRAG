@@ -1,0 +1,11 @@
+# AIaaS (UBS) provider settings — edit freely. NO SECRETS HERE.
+# Auth is handled at runtime via AzureAuthClient broker flow (no API key in .env).
+# To activate, add "aiaas" to llm.providers in ../config.yaml.
+
+broker_url: "FIXME"   # Replace with your actual broker URL, e.g. https://aiaas-broker-<env>.cloud.ubs.net/
+gateway_url: "https://gateway.aiaart-apiint-prod.azpriv-cloud.ubs.net/aiaas/v1"
+model: "Qwen/Qwen3.0-27B"
+auth_mode: "DEVPOD"   # DEVPOD | INTERACTIVE | SERVICE_PRINCIPAL
+timeout_seconds: 60
+max_output_tokens: 1200
+verify_ssl: false

@@ -1,0 +1,57 @@
+# Every tunable lives here. Changing values never requires touching code.
+app:
+  name: "Enterprise Knowledge Intelligence Platform"
+  environment: "local"
+
+llm:
+  # Single provider (simple): stub | qwen | gemini | groq | aiaas
+  provider: "stub"
+  # Priority cascade (recommended): system tries each in order, uses first
+  # one whose API key / endpoint is reachable, then falls back to stub.
+  providers: ["aiaas", "gemini", "groq", "stub"]
+  model: "qwen2.5:7b-instruct"
+  temperature: 0.0
+  base_url: "http://localhost:11434"   # ollama default, used by qwen provider
+
+embeddings:
+  provider: "hash"          # hash | sentence_transformers   (swap point: IEmbeddingProvider)
+  model: "BAAI/bge-small-en-v1.5"
+  dim: 256                  # used by the offline hash embedder    # 384← change from 256; bge-small outputs 384-dim vectors
+ #pip install sentence-transformers
+ 
+store:
+  provider: "file"          # file | postgres (future)   (swap point: IKnowledgeStore)
+  root: "./knowledge"
+
+cache:
+  provider: "sqlite"        # sqlite | redis (future)   (swap point: ISemanticCache)
+  path: "./data/semantic_cache.db"
+  similarity_threshold: 0.92
+  ttl_seconds: 86400
+
+retrieval:
+  strategy: "hybrid"        # hybrid | vector | bm25
+  top_k: 20                 # candidates fetched per retriever before reranking
+  rerank_top_n: 8           # chunks kept after rerank and passed to the LLM
+  bm25_weight: 0.4
+  vector_weight: 0.6
+
+chunking:
+  chunk_size: 800
+  overlap: 200              # ~25 % of chunk_size; reduces concept-boundary splits
+
+crag:
+  min_support_score: 0.35   # below this, retrieval is "poor" -> rewrite
+  abstain_score: 0.20       # below this after rewrite -> refuse
+  max_rewrites: 1
+
+answer:
+  min_confidence: 0.35      # below this we abstain rather than answer
+  refusal_text: "I could not find enough trusted knowledge to answer that."
+
+connectors:
+  enabled: ["markdown", "txt", "json", "pdf", "sharepoint", "gitlab_wiki", "url"]
+
+logging:
+  level: "INFO"
+  dir: "./logs"

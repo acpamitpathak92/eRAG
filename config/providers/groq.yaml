@@ -1,0 +1,11 @@
+# Groq provider settings — edit freely. NO SECRETS HERE.
+# The API key is read from GROQ_API_KEY (.env). Get a free key at console.groq.com.
+# Available models (fast, free tier):
+#   llama-3.3-70b-versatile   — best quality, good for complex Q&A
+#   llama-3.1-8b-instant      — fastest, lowest latency
+#   mixtral-8x7b-32768        — strong reasoning, large context
+#   gemma2-9b-it              — lightweight, efficient
+model: "llama-3.3-70b-versatile"
+base_url: "https://api.groq.com/openai/v1"
+timeout_seconds: 30
+max_output_tokens: 1024

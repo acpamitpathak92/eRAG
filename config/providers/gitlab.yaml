@@ -1,0 +1,3 @@
+# GitLab connector settings — edit freely. NO SECRETS HERE.
+# The access token is read from GITLAB_TOKEN (.env). Needs `read_api` scope.
+base_url: "https://gitlab.com"

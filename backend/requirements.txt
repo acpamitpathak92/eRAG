@@ -1,0 +1,12 @@
+fastapi>=0.111
+uvicorn[standard]>=0.30
+pydantic>=2.7
+pydantic-settings>=2.3
+pyyaml>=6.0
+numpy>=1.26
+rank-bm25>=0.2.2
+pypdf>=4.0
+pytest>=8.0
+httpx>=0.27
+openai>=1.0
+aiaas-auth  # FIXME: confirm exact package name from your internal PyPI registry

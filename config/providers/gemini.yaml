@@ -1,0 +1,8 @@
+# Gemini provider settings — edit these freely. NO SECRETS HERE.
+# The API key is read from the GEMINI_API_KEY environment variable (.env).
+# Generation temperature is shared and lives in ../config.yaml under llm.temperature.
+# To activate Gemini, set llm.provider: gemini in ../config.yaml.
+model: "gemini-2.5-flash"
+base_url: "https://generativelanguage.googleapis.com/v1beta"
+timeout_seconds: 60
+max_output_tokens: 1024

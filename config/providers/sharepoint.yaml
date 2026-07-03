@@ -1,0 +1,6 @@
+# SharePoint connector settings — edit freely. NO SECRETS HERE.
+# The client secret is read from SHAREPOINT_CLIENT_SECRET (.env).
+# Requires an Azure AD app registration with the *application* permission
+# Sites.Read.All, admin-consented, for client_id in tenant_id.
+tenant_id: ""
+client_id: ""
